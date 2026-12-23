@@ -1,73 +1,27 @@
 # PGAN-DNN
 
-<p align="center">
-  <img src="assets/cover.png" alt="PGAN-DNN" width="800"/>
-</p>
+This archive preserves my 2019 experiments with generative adversarial networks. The research question was how features learned by a discriminator could guide an image transformation network. The [training script](gan_r28_3apr_wed2019.py) shows an early experiment with MNIST.
 
+![PGAN-DNN project cover](assets/cover.png)
 
-Perceptual Generative Adversarial Networks for image-to-image transformation.
+## Reading the experiment
 
-![Version](https://img.shields.io/github/v/release/charudatta10/PGAN-DNN)
+| Start here | What to look for |
+| --- | --- |
+| `DCGAN1` | How the generator and discriminator are assembled in Keras |
+| `MNIST_DCGAN1` | How the input images are loaded and reshaped |
+| `train` | Alternating updates to the discriminator and adversarial model |
+| `plot_images` | How the script saves generated samples |
 
-## What is this?
+## Reproduction notes
 
-This repository contains a Perceptual Generative Adversarial Network (PGAN)
-implementation for image-to-image transformations. The PGAN is a generic
-framework that learns to map input images to desired output images — for
-example a rainy image to its de-rained counterpart, object edges to photos, or
-semantic labels to a scene image. The network consists of two feed-forward
-convolutional neural networks: an image transformation network T and a
-discriminative network D, trained jointly with a perceptual adversarial loss.
+The original environment used Python 2, NumPy, TensorFlow, standalone Keras and Matplotlib. Exact versions were not recorded. The script imports the legacy `tensorflow.examples.tutorials.mnist` loader, so a current TensorFlow installation will not run it unchanged.
 
-## Abstract
+The historical entry point is `python gan_r28_3apr_wed2019.py`. The main block requests ten training steps with a batch size of 25. Before attempting a port, check the tensor shapes. The loader produces 28 × 28 grayscale images, while the training loop samples 64 × 64 × 3 noise arrays. Trace the generated image shape through the discriminator before combining real and generated batches.
 
-In this study, we propose Perceptual Generative Adversarial Networks (PGANs)
-for image-to-image transformations. Different from existing application driven
-algorithms, PGAN provides a generic framework of learning to map from input
-images to desired images, such as a rainy image to its de-rained counterpart,
-object edges to photos, and semantic labels to a scenes image. The proposed PAN
-consists of two feed-forward convolutional neural networks: the image
-transformation network T and the discriminative network D. Besides the
-generative adversarial loss widely used in GANs, we propose the perceptual
-adversarial loss, which undergoes an adversarial training process between the
-image transformation network T and the hidden layers of the discriminative
-network D. The hidden layers and the output of the discriminative network D are
-upgraded to constantly and automatically discover the discrepancy between the
-transformed image and the corresponding ground truth, while the image
-transformation network T is trained to minimize the discrepancy explored by the
-discriminative network D. Through integrating the generative adversarial loss
-and the perceptual adversarial loss, D and T can be trained alternately to
-solve image-to-image transformation tasks. Experiments evaluated on several
-image-to-image transformation tasks (e.g., image de-raining and image
-inpainting) demonstrate the effectiveness of the proposed PAN and its
-advantages over many existing works.
+## Research context
 
-## Features
-
-- Generic image-to-image transformation framework
-- Perceptual adversarial loss in addition to generative adversarial loss
-- Image de-raining and image inpainting experiments
-
-## Install
-
-Requires Python 2 and TensorFlow/Keras:
-
-```sh
-pip install numpy tensorflow keras matplotlib
-```
-
-## Quickstart
-
-Run the training script:
-
-```sh
-python gan_r28_3apr_wed2019.py
-```
-
-## Usage
-
-The main entry point is `gan_r28_3apr_wed2019.py`, which defines the PGAN model
-(`DCGAN1`) and runs the training loop on the configured dataset.
+Image de-raining and inpainting motivated the broader work on perceptual losses. The included MNIST script does not establish results on either task. For my later work on efficient image generation, see [selected publications](https://charudatta10.github.io/portfolio/#publications).
 
 ## License
 
